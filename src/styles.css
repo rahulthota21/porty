@@ -1,0 +1,687 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --radius: 0.75rem;
+  /* The single accent. Overridden at runtime from site_settings.accent_color. */
+  --brand: #0f766e;
+  --background: oklch(0.992 0.002 95);
+  --foreground: oklch(0.17 0.004 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.004 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.004 260);
+  --primary: var(--brand);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.965 0.003 95);
+  --secondary-foreground: oklch(0.17 0.004 260);
+  --muted: oklch(0.965 0.003 95);
+  --muted-foreground: oklch(0.47 0.006 260);
+  --accent: oklch(0.965 0.003 95);
+  --accent-foreground: oklch(0.17 0.004 260);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --success: oklch(0.64 0.17 150);
+  --border: oklch(0.905 0.004 95);
+  --input: oklch(0.905 0.004 95);
+  --ring: var(--brand);
+  --chart-1: var(--brand);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0.002 95);
+  --sidebar-foreground: oklch(0.17 0.004 260);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.965 0.003 95);
+  --sidebar-accent-foreground: oklch(0.17 0.004 260);
+  --sidebar-border: oklch(0.905 0.004 95);
+  --sidebar-ring: var(--brand);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.155 0.004 260);
+  --foreground: oklch(0.96 0.003 95);
+  --card: oklch(0.19 0.004 260);
+  --card-foreground: oklch(0.96 0.003 95);
+  --popover: oklch(0.19 0.004 260);
+  --popover-foreground: oklch(0.96 0.003 95);
+  /* Lifted so the accent stays readable on near-black. */
+  --primary: color-mix(in oklab, var(--brand) 58%, white);
+  --primary-foreground: oklch(0.16 0.004 260);
+  --secondary: oklch(0.235 0.004 260);
+  --secondary-foreground: oklch(0.96 0.003 95);
+  --muted: oklch(0.235 0.004 260);
+  --muted-foreground: oklch(0.71 0.006 260);
+  --accent: oklch(0.235 0.004 260);
+  --accent-foreground: oklch(0.96 0.003 95);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --success: oklch(0.74 0.17 150);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: color-mix(in oklab, var(--brand) 58%, white);
+  --sidebar: oklch(0.19 0.004 260);
+  --sidebar-foreground: oklch(0.96 0.003 95);
+  --sidebar-primary: color-mix(in oklab, var(--brand) 58%, white);
+  --sidebar-primary-foreground: oklch(0.16 0.004 260);
+  --sidebar-accent: oklch(0.235 0.004 260);
+  --sidebar-accent-foreground: oklch(0.96 0.003 95);
+  --sidebar-border: oklch(1 0 0 / 11%);
+  --sidebar-ring: color-mix(in oklab, var(--brand) 58%, white);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+}
+
+/* Hairline card: 16px radius, 1px border, no shadow. */
+@utility tile {
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
+}
+
+/* Small mono label used above tiles and sections. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@keyframes status-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@utility status-pulse {
+  animation: status-pulse 2s ease-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Entrance for content visible on load; see Reveal for content further down. */
+@utility fade-up-intro {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Lift for cards that are links: a 2px rise and an accent-tinted hairline. */
+@utility tile-lift {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in oklab, var(--primary) 45%, var(--color-border));
+    }
+  }
+  &:active {
+    transform: translateY(0) scale(0.99);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+/* A button that gives slightly when pressed. */
+@utility press {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 0.15s;
+  &:active {
+    transform: scale(0.96);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Reading progress under the header, driven by the page scroll itself; no script. */
+@utility scroll-progress {
+  display: none;
+  transform-origin: left;
+  @supports (animation-timeline: scroll()) {
+    display: block;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* One small bounce for a confirmation mark. */
+@utility pop-in {
+  animation: pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-4px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+
+/* The accent full stop after the name hops once when the wordmark is hovered. */
+.wordmark-dot {
+  display: inline-block;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .group:hover .wordmark-dot {
+    animation: hop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Underline that draws in from the left instead of appearing at once. */
+@utility link-grow {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 1px;
+  padding-bottom: 2px;
+  transition:
+    background-size 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.15s ease;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@keyframes spin-in {
+  from {
+    transform: rotate(-90deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Quarter turn for the sun/moon icon after the theme is switched. */
+@utility spin-in {
+  display: inline-flex;
+  animation: spin-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes chip-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+}
+
+/* The filter chip that was just chosen settles into place. */
+@utility chip-pop {
+  animation: chip-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Arrow affordances are visible on touch, hover and keyboard focus. */
+.bento-arrow {
+  transition:
+    opacity 0.2s ease,
+    translate 0.2s ease;
+}
+@media (hover: hover) {
+  .bento-arrow {
+    opacity: 0;
+  }
+  .group:hover .bento-arrow,
+  .group:focus-visible .bento-arrow {
+    opacity: 1;
+  }
+}
+.navigation-dock {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+.navigation-dock[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .navigation-dock {
+    transition: none;
+    transform: none;
+  }
+  .bento-arrow {
+    transition: none;
+  }
+}
+
+/* Soft accent spotlight that follows the cursor over cards marked data-glow. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-effects="glow"] [data-glow] {
+    position: relative;
+  }
+  [data-effects="glow"] [data-glow]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--primary) 16%, transparent),
+      transparent 70%
+    );
+  }
+  [data-effects="glow"] [data-glow]:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- Beyond page ---------- */
+
+@keyframes word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(2deg);
+    filter: blur(6px);
+  }
+}
+
+/* The featured quote arrives one word at a time; each word lifts in the accent on hover. */
+.quote-word {
+  display: inline-block;
+  animation: word-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition:
+    color 0.2s ease,
+    translate 0.2s ease;
+}
+@media (hover: hover) {
+  .quote-word:hover {
+    color: var(--primary);
+    translate: 0 -3px;
+  }
+}
+
+@keyframes drift {
+  50% {
+    transform: translate(5%, -8%) scale(1.1);
+  }
+}
+
+/* Soft accent haze that slowly drifts behind the quote. */
+.quote-aura {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--primary) 16%, transparent),
+    transparent
+  );
+  animation: drift 14s ease-in-out infinite;
+}
+
+@keyframes feather-float {
+  50% {
+    transform: translateY(-6px) rotate(-8deg);
+  }
+}
+.feather-float {
+  animation: feather-float 5s ease-in-out infinite;
+}
+
+/* Posters hang slightly crooked, like prints taped to a wall; they straighten, lean towards
+   the cursor and catch a sheen of light when hovered. */
+.poster {
+  --tilt: 0deg;
+  transform: perspective(900px) rotate(var(--tilt)) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
+}
+.poster-wrap:nth-child(3n + 1) .poster {
+  --tilt: -1.4deg;
+}
+.poster-wrap:nth-child(3n + 2) .poster {
+  --tilt: 1deg;
+}
+.poster-wrap:nth-child(3n) .poster {
+  --tilt: -0.6deg;
+}
+.poster:hover,
+.poster:focus-visible {
+  --tilt: 0deg;
+  scale: 1.02;
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--color-border));
+  box-shadow: 0 18px 40px -24px color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+.poster:active {
+  scale: 0.99;
+}
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    color-mix(in oklab, white 30%, transparent) 50%,
+    transparent 58%
+  );
+  background-size: 300% 100%;
+  background-position: 130% 0;
+}
+.poster:hover::after {
+  background-position: -30% 0;
+  transition: background-position 0.9s ease;
+}
+.poster-tape {
+  position: absolute;
+  left: 50%;
+  top: 0.4rem;
+  z-index: 1;
+  width: 3rem;
+  height: 0.8rem;
+  translate: -50% 0;
+  rotate: -3deg;
+  border-radius: 2px;
+  background-color: color-mix(in oklab, var(--primary) 35%, transparent);
+  backdrop-filter: blur(2px);
+  transition:
+    rotate 0.3s ease,
+    opacity 0.3s ease;
+}
+.poster:hover .poster-tape {
+  rotate: 4deg;
+}
+.poster-caption {
+  transition:
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+@media (hover: hover) {
+  .poster-caption {
+    translate: 0 100%;
+    opacity: 0;
+  }
+  .poster:hover .poster-caption,
+  .poster:focus-visible .poster-caption {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes lightbox-slide {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * 28px));
+  }
+}
+.lightbox-in {
+  animation: lightbox-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lightbox-slide {
+  animation: lightbox-slide 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* "Top 10" numbers: an outline that fills with the accent when its card is hovered. */
+.rank-num {
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 2.5px;
+  transition:
+    fill 0.3s ease,
+    color 0.3s ease;
+}
+.group:hover .rank-num,
+.group:focus-visible .rank-num {
+  color: var(--primary);
+  fill: color-mix(in oklab, var(--primary) 20%, transparent);
+}
+.rank-thumb {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+.group:hover .rank-thumb,
+.group:focus-visible .rank-thumb {
+  transform: translateY(-4px) scale(1.03);
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--color-border));
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A scroller's items fade out at its right edge to hint there is more. */
+@utility fade-right {
+  mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);
+}
+
+@keyframes wiggle {
+  30% {
+    transform: rotate(-12deg) scale(1.1);
+  }
+  60% {
+    transform: rotate(8deg) scale(1.1);
+  }
+}
+.group:hover .social-icon {
+  animation: wiggle 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cover that eases closer when its card is hovered. */
+.cover-zoom {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .cover-zoom {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-word,
+  .quote-aura,
+  .feather-float,
+  .lightbox-in,
+  .lightbox-slide,
+  .group:hover .social-icon {
+    animation: none;
+  }
+  .quote-word:hover {
+    translate: none;
+  }
+  .poster,
+  .poster:hover,
+  .poster:focus-visible {
+    transform: none;
+    scale: none;
+    transition: none;
+  }
+  .poster::after {
+    display: none;
+  }
+  .poster-caption,
+  .rank-thumb,
+  .cover-zoom,
+  .rank-num {
+    transition: none;
+  }
+  .group:hover .rank-thumb,
+  .group:hover .cover-zoom {
+    transform: none;
+  }
+}
