@@ -1,0 +1,26 @@
+# Roadmap
+
+- [ ] HealthATM paper authors — the attached copy is anonymised; waiting on Rahul for the author list (he mentioned Chappidi Dinesh and Bollineni Dhanush for "other papers").
+- [x] Rahul's admin account is registered — verified rahulthota21@gmail.com has an admin row.
+- [x] (done: public storage works, 18 Dec) Make the "media" bucket public — waits on Rahul allowing public storage in workspace Settings → Privacy & Security (still blocked at last try). Until then uploaded images do not show on the site.
+- [ ] Achievements are editable in the admin but not shown anywhere on the public site yet.
+- [x] (superseded by the standalone step below) Editable cleanup — Rahul chose to retain the integrated editor and preview tooling; public branding and README are cleaned. Standalone Vercel conversion is outside this choice; no `/index.html` rewrite is added to this server-rendered site.
+- [x] (done 18 Dec, now under media/covers) Move the four project cover images into the Supabase `media` bucket — they are served from a platform asset path (`/__l5e/assets-v1/...`) that will not exist on Vercel. Part of the standalone step.
+- [x] Contact notification email — sent to the project owner on each saved message; a failed send never fails the form (verified sent 18 Dec).
+- [ ] Share image (og:image) — `site_settings.og_image_url` is empty; needs a 1200x630 image from Rahul or his OK to generate one.
+- [x] Navigation additions: clickable bento tiles, Explore row, floating dock, "Where next?" strip, admin controls under Homepage tiles. Public browser checks and control-save tests passed.
+- [ ] Live /jackal navigation-control save and reorder check — the preview cannot provide a session for user-managed Supabase; waits on Rahul testing it while signed in.
+- [x] Move the private portal to /jackal; /admin shows not found, signed-out /jackal routes redirect home, login stays private and unlinked.
+- [x] Replaced the GitHub activity tile with a project spotlight tile (editable under Homepage tiles).
+- [x] Removed the ⌘K search (navbar button, dock button, shortcut, its texts); bigger wordmark; hover hints (`hint.*` texts); extra micro-animations.
+- [ ] Attached feature list (18 Dec, "Add the following features") — Rahul chose Part 1 first, then Part 2. Command-palette entries in it are dropped (search removed).
+  - [x] Part 1: case-study Architecture component cards + Decision log; /changelog; /uses; /card (vCard, QR); cursor glow + one-time headline reveal (switches in Site settings). Public pages, effects, vCard download and outside-access rules checked; tests added.
+  - [ ] Part 1 leftovers: populated changelog/uses/component/decision layouts and the /jackal forms (incl. QR PNG/SVG download) were not seen with real rows — needs Rahul signed in adding one of each. Card photo needs the public media folder.
+  - [x] Part 2: /beyond (quote, designs wall + lightbox, favorites scrollers + full list page with search and note drawer, writing with /blog and /blog/:slug, social links), in navbar, dock and Explore; empty-state rules; admin "Beyond" group with bulk add, missing-image flags, per-list ranking, WebP shrink on upload, image + code block in the editor. Public pages checked in the browser with temporary rows (since removed).
+  - [ ] Part 2 leftovers: (a) interactive crop tool on upload — uploads are only shrunk and converted; a click-to-set focal point (saved, used as the crop position) covers faces being cut off; (b) optional "Search TMDB" — needs a TMDB key from Rahul; (d) /jackal Beyond forms not exercised signed in; (e) the page shows only the quote and LinkedIn/GitHub until Rahul adds designs, lists and posts — images need the public media folder.
+- [x] Admin-only previews for draft posts (/jackal/preview-post/<address>) and all designs incl. hidden (/jackal/preview-designs), opened from the eye/Preview buttons; signed-out visitors are sent home (checked).
+- [x] Focal-point picker on Favorites items and Designs images; section headings end in the accent full stop instead of a leading dash.
+- [ ] Previews and the focal-point picker were not exercised signed in — waits on Rahul trying them in /jackal.
+- [x] Standalone for Vercel (18 Dec): own vite config with Nitro `vercel` preset, own Supabase clients from env vars, platform packages and files removed, contact email through Resend from the server function, README with Vercel settings. Production build served locally: direct visits to public and /jackal routes, cover images and the contact form (success with the email failing) checked.
+- [ ] Standalone leftovers that cannot be removed from inside this editor — Rahul deletes them in his own copy of the repo: the editor's hidden marker folder, the managed block at the top of `AGENTS.md`, `supabase/functions/_shared/`, everything in `src/integrations/supabase/` except `types.ts` (the editor re-creates these after each database change), the `attachSupabaseAuth` lines in `src/start.ts`, and the two editor dev packages the editor re-added to `package.json`; `.env` is tracked in git (public values only) and should be untracked.
+- [ ] Contact email was asked for as a Supabase Edge Function; creating one is blocked in this project, so it is sent from the site's server instead. A real send needs RESEND_API_KEY (here and on Vercel).
