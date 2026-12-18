@@ -1,0 +1,2 @@
+ALTER TABLE public.designs ADD COLUMN image_focus text CHECK (image_focus IS NULL OR image_focus ~ '^(100|[0-9]{1,2})% (100|[0-9]{1,2})%$');
+ALTER TABLE public.list_items ADD COLUMN image_focus text CHECK (image_focus IS NULL OR image_focus ~ '^(100|[0-9]{1,2})% (100|[0-9]{1,2})%$');
